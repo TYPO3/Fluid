@@ -98,7 +98,7 @@ For example, `<f:alias>` and `<f:for>` create local variables:
 
     <f:alias map="{item: myObject.sub.item}">
         <!-- {item} is valid here -->
-    </f:for>
+    </f:alias>
     <!-- {item} is no longer valid here -->
 
 If a global variable uses the same name as a local value, the state of the global
