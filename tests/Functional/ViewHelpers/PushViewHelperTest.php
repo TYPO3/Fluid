@@ -42,6 +42,12 @@ final class PushViewHelperTest extends AbstractFunctionalTestCase
             'expectation' => ['a', 'b', 'c', 'd'],
         ];
 
+        yield 'explicit zero key overwrites the first item' => [
+            'arguments' => ['resultArray' => ['a', 'b']],
+            'src' => '<f:push name="resultArray" key="0" value="updated" />',
+            'expectation' => ['updated', 'b'],
+        ];
+
         yield 'array with keys' => [
             'arguments' => ['inputArray' => $arrayWithKeys],
             'src' => '<f:variable name="resultArray"></f:variable>'

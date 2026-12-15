@@ -67,7 +67,7 @@ final class PushViewHelper extends AbstractViewHelper
         if (! \is_array($variable)) {
             $variable = [];
         }
-        if ($this->arguments['key']) {
+        if (isset($this->arguments['key'])) {
             $variable[$this->arguments['key']] = $value;
         } else {
             $variable[] = $value;
