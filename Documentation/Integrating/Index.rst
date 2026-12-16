@@ -24,8 +24,9 @@ overridden by the user. These special classes and their use cases are:
 TemplateView
 ============
 
-A fairly standard View implementation. The default object expects
-:php:`TemplatePaths` as constructor argument and has a handful of utility methods
+A fairly standard View implementation. The constructor takes an optional
+:php:`RenderingContext` as its only argument. Without one, the View creates a
+default rendering context. The View has a handful of utility methods
 like :php:`$view->assign('variablename', 'value');`. Custom View types can be
 implemented by subclassing the default class - but in order to avoid
 problems, make sure you also call the original class' constructor method.
@@ -72,7 +73,11 @@ And you should replace the :php:`TemplatePaths` with your own subclass if:
     and templates than defaults.
 
 Whether you use your own class or the default, the :php:`TemplatePaths` instance
-*must be provided as first argument for the View*.
+is part of the rendering context of the View. The default rendering context
+already contains a default :php:`TemplatePaths` instance:
+:php:`$view->getRenderingContext()->getTemplatePaths()`. To use your own
+instance, set it with
+:php:`$view->getRenderingContext()->setTemplatePaths($templatePaths)`.
 
 .. _renderingcontext:
 
@@ -119,7 +124,6 @@ Should you need to store the compiled templates in other ways you can implement
 :php:`FluidCacheInterface` in your caching object.
 
 Whether you use your own cache class or the default, the `FluidCache`
-*must be passed as third parameter for the View* or it
 *must be assigned using :php:`$view->getRenderingContext()->setCache($cacheInstance)`
 before calling :php:`$view->render()`*.
 
