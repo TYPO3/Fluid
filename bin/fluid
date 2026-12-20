@@ -21,6 +21,10 @@ if (file_exists(__DIR__ . '/../autoload.php')) {
 $runner = new ConsoleRunner();
 try {
     echo $runner->handleCommand($argv, $autoloader);
+    $exitCode = $runner->getExitCode();
+    if ($exitCode !== 0) {
+        exit($exitCode);
+    }
 } catch (InvalidArgumentException $error) {
     echo PHP_EOL . 'ERROR! ' . $error->getMessage() . PHP_EOL . PHP_EOL;
 }

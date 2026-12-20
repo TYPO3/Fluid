@@ -54,6 +54,8 @@ final class ConsoleRunner
     private const ARGUMENT_STDIN = 'stdin';
     private const ARGUMENT_JSON = 'json';
 
+    private int $exitCode = 0;
+
     private array $commandDesccriptions = [
         self::COMMAND_HELP => 'Show this help screen',
         self::COMMAND_RUN => 'Run fluid code, either interactively or file-based',
@@ -97,11 +99,17 @@ final class ConsoleRunner
         ],
     ];
 
+    public function getExitCode(): int
+    {
+        return $this->exitCode;
+    }
+
     /**
      * @param string[] $arguments
      */
     public function handleCommand(array $arguments, ClassLoader $autoloader): string
     {
+        $this->exitCode = 0;
         array_shift($arguments);
 
         if (!isset($arguments[0]) || str_starts_with($arguments[0], '--')) {
@@ -174,6 +182,13 @@ final class ConsoleRunner
 
         $templateValidator = new TemplateValidator();
         $scanResults = $templateValidator->validateTemplateFiles($templates);
+
+        foreach ($scanResults as $result) {
+            if ($result->errors !== []) {
+                $this->exitCode = 1;
+                break;
+            }
+        }
 
         if ($json) {
             return $template !== null ? json_encode($scanResults[$template]) : json_encode($scanResults);
