@@ -77,9 +77,9 @@ The parser stops at the first error in a template. Therefore, the command
 reports at most one error per template. Fix the error and run the command
 again to find the next one.
 
-The command ends with the exit code `0`, also if it reports an error. To
-stop a continuous integration pipeline on an error, check the output of the
-command.
+The command exits with code `1` if it reports at least one template
+error. It exits with code `0` if there are no errors, even if it reports
+deprecations.
 
 .. _analyze-templates-tools:
 
